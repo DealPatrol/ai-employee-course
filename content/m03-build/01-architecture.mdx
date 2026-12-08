@@ -1,0 +1,75 @@
+---
+title: "The four boxes on one line"
+description: "Number, voice agent, optional booking, and the post-call webhook. One client, one of each."
+module: 3
+moduleTitle: "Building the AI receptionist"
+moduleSlug: build
+moduleSummary: "A Twilio number, a voice-agent prompt, booking rules, and the post-call texts."
+lesson: 1
+---
+
+Build in this order. If you buy the number last, you will write a prompt you cannot call. If you write the webhook first, you will invent a payload your vendor does not send.
+
+```
+Caller
+  -> the shop's published number
+    -> carrier forward, or the Twilio number is the published number
+      -> Twilio
+        -> voice agent
+           ElevenLabs Conversational AI
+           or Twilio ConversationRelay plus your own model
+        -> questions, then an optional booking tool
+      -> call ends
+        -> your route on Vercel
+          -> email or text the owner a summary and transcript
+          -> text the caller only if they agreed and the campaign is approved
+```
+
+## What lives where
+
+| Box | What it is responsible for | What it must not do |
+| --- | --- | --- |
+| Twilio number | Ring, record only if you started a recording in TwiML, deliver SMS | Pick the words. That is the agent. |
+| Voice agent | Greeting, questions, disclosure, when to transfer | Send the SMS itself, unless you deliberately put that in a tool and you still log it |
+| Booking tool | Read open windows and save one | Invent a time that was not returned by the tool |
+| Webhook | Turn the finished call into two messages, once | Re-send the same call every time the vendor retries |
+
+One client gets one Twilio number, one agent configuration, one webhook secret, and one owner destination. Name them with the client name in the vendor dashboard so a year from now you can tell them apart.
+
+## Two ways to run the voice
+
+**ElevenLabs Conversational AI.** You paste the prompt, import the Twilio number, and ElevenLabs points the number's voice webhook at their platform. This is the faster first build. You still own the Twilio account so you can see the number and the messages.
+
+**Twilio ConversationRelay.** Twilio does the speech-to-text and text-to-speech. Your server holds a WebSocket, calls a model, and sends text back to be spoken. Use this when you want the conversation logic in your own code. ConversationRelay is not on a brand-new account until you finish its onboarding in the Twilio console, and the WebSocket has to be `wss` on TLS. There is no raw audio on this path. Recording, if you use it, is a separate TwiML `Start` before `Connect`. The next lessons show both.
+
+Do not run both on the same call. Pick one and write it on the intake form.
+
+## What "done" looks like before a client is on the line
+
+Use your own phone and a fictional shop. Red Clay Heating & Air is the example in the prompt lesson. It is not a real company.
+
+1. Call the Twilio number. Hear the disclosure and the greeting.
+2. Give a no-cool story, a name, and an address in the service area.
+3. Say yes to a text, or say no, on purpose.
+4. Hang up.
+5. Confirm the owner destination got one summary, and the caller got a text only on the yes path.
+6. Call again with the same story and confirm you did not get a second pair of texts for the same call id. Retries happen. Your handler must ignore a call id it has already processed.
+
+Email can stand in for text until A2P is approved. The shape of the handler stays the same. You change the transport, not the fields.
+
+## Build order for the rest of this module
+
+1. Buy and point the Twilio number.
+2. Paste the prompt, set the questions, and decide whether booking is off.
+3. Ship the webhook and send one real test message to your own phone.
+4. Only then forward a client's live number. Module 7 is that cutover. Do not skip ahead because a prospect is excited.
+
+## Checklist
+
+- [ ] You picked ElevenLabs or ConversationRelay for the first five clients.
+- [ ] You can draw the four boxes without looking at this page.
+- [ ] One number per client is written into your SOP.
+- [ ] You know email is the fallback until the text campaign is approved.
+- [ ] You will test with a fictional shop before a real forward.
+
+Next you buy the number.

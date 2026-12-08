@@ -1,0 +1,83 @@
+---
+title: "Home-service trades"
+description: "HVAC, plumbing, electrical, and roofing calls: urgent rules, questions, and words that sound like the shop."
+module: 2
+moduleTitle: "Picking a niche"
+moduleSlug: niche
+lesson: 2
+---
+
+Trades are the worked example in this playbook because the live service, Ava, is built for them: HVAC and plumbing shops in North Alabama, including after-hours no-heat, no-cool, and leak calls. You can sell the same shape to electrical, roofing, and garage doors if you change the urgent rules. Do not copy HVAC questions onto a roofer.
+
+Red Clay Heating & Air, used below, is fictional.
+
+## The calls you will actually get
+
+Sort every call into one of these. The prompt should name them.
+
+- Emergency or urgent. Active water leak, gas smell, no heat when the house is cold, no cool when someone in the house is at risk, sparking panel, roof leak into the living space during a storm.
+- Estimate. The system runs, they want someone to look, or they want a replacement conversation.
+- Existing customer. They already have a visit, a tech is late, or they are calling about an invoice.
+- Vendor, solicitor, or job seeker. Not a lead.
+- Wrong number or spam.
+
+Gas smell, electrical sparking, and a ceiling that is falling are not "book a convenient window" calls. The agent tells them to leave and call emergency services if the owner wrote that rule, then still notifies the owner. The agent is not a dispatcher and not a technician.
+
+## Questions, in an order that matches how people talk
+
+Example for HVAC. The owner deletes any line they do not want.
+
+1. What is going on with the heat or the air?
+2. Is the system running at all, blowing the wrong temperature, or leaking?
+3. What is the service address, including city?
+4. Are you the homeowner, or do you need a landlord involved?
+5. Is anyone elderly, an infant, or ill in the house, or is it uncomfortable?
+6. What is your name, and what is the best callback number?
+7. Do you want a text confirmation at that number? Message and data rates may apply. Reply STOP to opt out.
+
+Ask the problem before the life story. Ask the address before you talk about a window. Read the phone number back. People mishear 256 numbers.
+
+Plumbing swaps question 1 for "where is the water coming from, and have you shut the valve off?" Electrical swaps it for "is anything sparking, smoking, or warm to the touch?" If the answer is yes, stop selling and use the urgent rule.
+
+Roofing is usually not a midnight emergency unless water is coming inside. The question is "is water coming in right now, and is it over a room you are using?"
+
+## What the agent may say about price and timing
+
+Owners hate two failure modes: the agent quotes $89 because it saw it on the website once, and the agent promises "we will be there in an hour."
+
+Put the allowed sentence in the prompt, or forbid price talk. Example, which the owner must approve:
+
+```
+We do not quote a price on this line. The office will talk through the diagnostic fee when they confirm the visit. I can take the details so they can call you back.
+```
+
+Timing example:
+
+```
+I cannot promise a technician today. I can note that the house has no cooling and someone is home, and mark it urgent for the owner.
+```
+
+## After hours
+
+Decide with the owner, in writing:
+
+- Answer 24 hours, which is what Ava's public description does, or
+- Answer only when the shop is closed or the line is busy
+
+Both are valid. Answering 24 hours means the daytime staff must know the agent exists, or they will talk over it and then blame it. Overflow-only forwarding is often the easier first week. Module 7 shows how to test both before you cut over.
+
+## Language that sounds like the shop
+
+Use the words the owner uses. "Air handler" if they say it. "The unit" if they do not. Avoid "valued customer," "certainly," and a brightness that no one in a hot house wants. A short apology is enough: "That is a bad afternoon. Let me get the details to the office."
+
+Spanish is part of the published Ava offer: the agent switches when the caller does. Add it only after you run the QA list in Spanish with a person who speaks it. A prompt line that says "you are fluent" is not a test.
+
+## Checklist for a trades client
+
+- [ ] Services they do, and services they do not do, are written down. "We do not do new construction" saves a Saturday.
+- [ ] Urgent rules name gas, active leaks, sparking, and vulnerable people, in the owner's words.
+- [ ] The price sentence is either an approved line or a ban.
+- [ ] Service area lists cities, not "nearby."
+- [ ] The owner has heard a test call and signed the greeting.
+
+Law firms are next. The questions look similar and the risk does not.

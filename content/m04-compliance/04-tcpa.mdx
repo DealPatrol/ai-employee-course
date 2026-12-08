@@ -1,0 +1,75 @@
+---
+title: "TCPA basics for this service"
+description: "Consent, quiet hours, STOP, and the outbound tactics this playbook does not use."
+module: 4
+moduleTitle: "Compliance"
+moduleSlug: compliance
+lesson: 4
+---
+
+The Telephone Consumer Protection Act is a US federal law covering calls and texts. This lesson is a plain-language briefing so you can talk to a lawyer and avoid the obvious misses. It is not legal advice, and it is not a complete statement of the law. State laws sit on top of it. Autodialer rules have been litigated for years. Do not treat a course module as your compliance program.
+
+## Consent, in the version you can operationalize
+
+Think in three buckets. Your lawyer may describe them with more precision.
+
+| What you are sending | The bar this playbook uses |
+| --- | --- |
+| A confirmation text after an inbound call, where the caller said yes to that text | Prior express consent, captured in the call record as a yes, with the script from the prompt |
+| An operational summary to the owner who hired you and signed an agreement that names those texts | The contract, plus STOP and HELP, plus the campaign |
+| A review request, a coupon, or anything promotional | A separate express written consent. Do not bolt it onto the post-call yes |
+
+Calling you is not, by itself, the consent script this playbook trusts. Caller ID gave you a number. The spoken question is what you store. If they say no, or they dodge the question, you do not text them.
+
+Marketing consent is not buried in the terms of service. It is its own clear ask. Module 8 repeats this because review requests are where people try to skip it.
+
+## Quiet hours
+
+A common statement of the federal telemarketing window is 8:00 a.m. to 9:00 p.m. in the recipient's local time. Twilio will not enforce that for you. Your application has to.
+
+For this inbound product, use a stricter example rule so you do not have to classify every message at midnight:
+
+- Owner alerts for urgent calls can go immediately, because the owner hired you for that and the proposal says so. They can still reply STOP.
+- Caller confirmations that would land outside 8 a.m. to 9 p.m. in the caller's local time wait until morning. Queue them. A no-cool call at 11 p.m. still wakes the owner if they asked for that. It does not need to wake the caller with a second ping.
+
+Look up the area code only as a hint. It is not a perfect time zone. If you do not know, wait until morning for the caller text.
+
+## STOP, HELP, and your own do-not-text list
+
+- STOP ends texts to that number for that program. Honor it immediately, not in ten days. Keep the number on an internal do-not-text list even if the messaging service also blocks it.
+- HELP returns the business name and a way to reach a person. Example: "Red Clay Heating alerts. Email office@example.com or call the shop number. Reply STOP to opt out." Use a real address the client approved.
+- A person who opted out of texts can still call the shop. Do not refuse the phone call because of STOP. Do not text them back about the new call unless they opt in again.
+
+Scrub telemarketing against the National Do Not Call Registry when you are actually telemarketing. The next module's cold calls are you, manually, calling a published business number about a service you sell to that business. That can still be telemarketing. The safe operating rules in module 6 are: identify yourself, call manually, honor "do not call" immediately, keep a log, and stay inside waking hours. They are not a ruling that B2B calls are exempt. Ask counsel before you scale them. Do not autodial. Do not cold-text scraped mobile numbers. Cold SMS is out of scope.
+
+## What this playbook refuses
+
+- AI outbound cold calls to homeowners
+- Ringless voicemail drops
+- Texting a list you bought
+- Recording a payment card
+- Sending a diagnostic detail to a patient's phone to "be helpful"
+
+If a client asks for these, the answer is no, or it is a different product with different counsel. It is not a prompt tweak.
+
+## A one-page record per client
+
+Keep it with the intake form.
+
+- Brand and campaign IDs, and the date approved
+- The opt-in script version
+- Whether recording is on, and the notice text
+- The quiet-hours rule you implemented
+- Where STOP is stored
+- The lawyer or firm that reviewed the greeting, or "not reviewed yet" in large letters so you do not launch anyway
+
+## Checklist
+
+- [ ] Caller texts require a stored yes.
+- [ ] Promotions are not using that yes.
+- [ ] Caller texts outside local quiet hours are queued.
+- [ ] STOP and HELP were tested.
+- [ ] You have an internal do-not-text list.
+- [ ] Outbound AI calling is not in the proposal.
+
+You are allowed to charge for this. The next module is how the example prices get said out loud without turning into a promise.

@@ -1,0 +1,70 @@
+---
+title: "Dental offices"
+description: "Front-desk questions for a dental office, and the line you do not cross with health details."
+module: 2
+moduleTitle: "Picking a niche"
+moduleSlug: niche
+lesson: 4
+---
+
+A dental front desk spends the day on new patients, hygiene, broken teeth, and insurance questions. An agent can sort those calls. It cannot decide what a tooth needs, and a standard build of this product is the wrong place to store health details.
+
+Read this before you pitch a clinic. Executive Receptionist says publicly that it is not a HIPAA product and should not collect health details, insurance IDs, or clinical notes. This playbook teaches the same boundary. If a dentist wants diagnoses, insurance member IDs, or symptoms in the transcript, stop. That needs a HIPAA program, a business associate agreement with every vendor who touches the call, and counsel. Do not "turn HIPAA on" inside a normal Twilio and voice-agent account because a lesson mentioned dentists.
+
+If you stay on the safe side of that line, a dental offer is possible. It is a scheduling and message desk, not a clinical one.
+
+## The calls
+
+- New patient who wants a first visit
+- Existing patient who wants hygiene or a repair visit
+- Pain, swelling, bleeding, or trauma
+- Insurance question
+- Vendor or lab
+- Running late, or "where do I park"
+
+## Questions that avoid the chart
+
+Example. The office edits it.
+
+1. Are you a patient here already, or would this be your first visit?
+2. Is this for a cleaning, a visit you already have, or something that hurts today?
+3. If something hurts: is there swelling, bleeding that will not stop, or an injury from today? If yes, use the urgent script below. Do not ask them to describe the tooth in detail.
+4. What is your name and callback number? May we text a short confirmation that does not mention symptoms?
+5. What days are usually better, morning or afternoon? This is a preference, not a booked chair, unless booking is on and the chair is real.
+6. If they volunteer an insurance plan name, write the plan name only. Do not ask for the member ID. Do not say the office is in network.
+
+The owner text and the caller text must not contain a diagnosis, a tooth number, or a medication. A good owner text is: "New caller, Jordan Lee, 256-555-0199, says they have tooth pain and were told to call the office. No appointment confirmed." A bad one names the condition in more detail than the office asked you to store.
+
+## Urgent script
+
+Example, for the office to replace with their own:
+
+```
+If you have swelling, bleeding that will not stop, trouble breathing, or an injury from today, I am not a clinician and I cannot tell you what to do. Please contact urgent care or emergency services. I will still mark this urgent for the office. If it is painful and none of those are true, I can take your name and number so the office can call you back.
+```
+
+Do not recommend a drug. Do not say "that can wait until Monday" about pain you have not seen.
+
+## Insurance
+
+Callers will ask "do you take my insurance?" The only honest answers are the ones the office wrote down. If they did not give you a list, the line is:
+
+```
+I do not want to guess about your plan. I will note the plan name and the office will confirm before anyone talks about cost.
+```
+
+Never say a cleaning is covered.
+
+## After hours and the chair
+
+Booking onto a real schedule is how you double-book a hygienist. For the first 30 days, take preferences and let the front desk confirm. Turn on live booking only when you have watched the office calendar for a week and the QA calls cannot create a second patient in the same chair. Module 3 shows that switch.
+
+## Checklist
+
+- [ ] You told the office, in the proposal, that this build is not HIPAA and will not store clinical notes or member IDs.
+- [ ] The urgent script tells people with swelling, uncontrolled bleeding, or trauma to seek urgent care, and it does not give clinical advice.
+- [ ] Texts omit symptoms beyond "please call the office."
+- [ ] Insurance answers are limited to the plan name, or to a sentence the office approved.
+- [ ] Live booking is off until the front desk has watched it.
+
+You have a niche and a question list. Module 3 builds the line.

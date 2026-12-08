@@ -1,0 +1,75 @@
+---
+title: "What an AI receptionist agency sells"
+description: "The offer is an answered line, a short list of questions, and a record the owner can act on."
+module: 1
+moduleTitle: "The business model and the math"
+moduleSlug: business-model
+moduleSummary: "What you sell, how the example prices are built, and what it costs to run one line."
+lesson: 1
+preview: true
+---
+
+You are not selling "an AI." You are selling a front desk that picks up. A local shop publishes a phone number. When someone calls it, a voice agent answers for that business, says it is an AI receptionist, asks the questions the owner wrote down, and leaves a record the owner can use. That record is a summary and, when the text path is approved, a text to the caller and a text to the owner.
+
+That is the whole product. Websites, ads, and review campaigns can come later. They are not this offer.
+
+## What the caller experiences
+
+Use a fictional shop while you learn the motion. Call it Red Clay Heating & Air. It is not a real customer and not a real brand you should quote.
+
+1. The caller dials the number on the truck, the Google listing, or the website.
+2. The shop's carrier forwards the call to a Twilio number you control, or the Twilio number is the published number.
+3. The agent greets them as Red Clay, says it is the AI receptionist, and asks what is going on.
+4. It collects name, callback number, address, and the problem, in the order the owner approved.
+5. If booking is on, and only then, it offers a window the calendar actually has and reads it back after the booking saves. If booking is off, it says the office will confirm.
+6. The call ends. Your webhook emails or texts the owner the summary and transcript. If the caller agreed to a text, and your campaign is approved, the caller gets a short confirmation too.
+
+The live service this playbook is modeled on, Ava at Executive Receptionist, follows that shape for home-service trades in North Alabama. On the public site, summaries go out by email today. The site says text confirmations are built and turn on after phone-carrier registration. Teach the text path. Do not promise a client that texts are live until your own campaign is approved. Module 4 is that registration.
+
+## What the owner is buying
+
+Say this out loud until it fits in two sentences:
+
+> You keep the number customers already call. We answer it when you cannot, ask the questions you gave us, and send you the name, the number, the address, and what they need. You call them back or, on the higher plan, we only offer appointment windows your calendar can keep.
+
+The owner is buying fewer missed calls that disappear into a full voicemail box. They are not buying a guarantee of more jobs. If you say "this will make you $X," you made that number up. Do not.
+
+## What you keep, and what they keep
+
+| Piece | Who owns the relationship |
+| --- | --- |
+| The Twilio account, or a subaccount per client | You, so you can turn a line off if they cancel |
+| The greeting, questions, hours, and service area | The client approves every word |
+| The voice-agent prompt | You maintain it. They do not get a raw login on day one unless your contract says so |
+| Recordings and transcripts | The client can request a copy or a deletion. You need a retention rule in the proposal |
+| The monthly invoice | You bill them. This course does not create that Stripe product for you |
+
+One client is one number, one prompt, one owner text destination, and one intake form. If you stuff three shops onto one number, you will eventually text the wrong owner.
+
+## What is out of scope
+
+Keep the first offer small so you can QA it.
+
+- Inbound only. The agent does not cold-call homeowners.
+- It does not quote a firm price unless the owner wrote the exact sentence it may say.
+- It does not give legal advice, medical advice, or insurance decisions.
+- It does not pretend to be a human employee. If someone asks "are you a real person?", the answer is that it is the office's AI receptionist.
+- It does not send marketing texts. A post-call confirmation is not a coupon blast. Review requests are a separate opt-in, covered in module 8.
+
+## A worked description you can reuse
+
+This is an example script for how you describe the service on a sales call. Replace the shop type. Do not add income numbers.
+
+```
+We answer the line your customers already have. The voice says it is an AI receptionist for your shop, asks the questions you approve, and sends you a summary of every call. On the base plan it captures the lead and you call them back. On the higher plan it can offer appointment windows you have already set, and it only reads a time back after that window is saved. Month to month. No setup fee in the example pricing we use. You can turn forwarding off the same day if you want the phone back.
+```
+
+## Checklist before you leave this lesson
+
+- [ ] You can describe the offer in two sentences without saying "leverage" or promising revenue.
+- [ ] You know the caller path: their number, your Twilio number, the voice agent, then the summary.
+- [ ] You know texts wait on carrier registration, and email can carry the summary until then.
+- [ ] You will not put more than one client on a single Twilio number.
+- [ ] You will disclose that the voice is an AI receptionist, including when someone asks.
+
+Next, put example prices on a page and separate them from a forecast.

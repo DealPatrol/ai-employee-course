@@ -1,0 +1,100 @@
+---
+title: "Buy a Twilio number and point it"
+description: "A local voice and SMS number, webhooks, and how the shop forwards without you guessing star codes."
+module: 3
+moduleTitle: "Building the AI receptionist"
+moduleSlug: build
+lesson: 2
+---
+
+The number is the client's front door. Buy it in their area code, turn on voice and SMS, and do not leave the account on a trial.
+
+## Account, before the number
+
+1. Create a Twilio account and upgrade it. Trial accounts can play an extra message in front of your greeting and can limit who you may call or text. A client line cannot sit on a trial.
+2. Add a payment method and a usage trigger that emails you. Pick a dollar amount you would hate to discover on Monday. The exact click path is Console, then Billing, then usage triggers. Labels move. The object you want is an email when spend passes a number you chose.
+3. Create a subaccount per client once you have more than one. The first client can live in the main account if you are careful. Subaccounts make a contractor's access smaller. Module 8 uses them.
+4. Store the Account SID and an API key in a password manager. Prefer an API key over pasting the primary auth token into a voice vendor. If the vendor's import screen requires the auth token, rotate it after you understand who can see it, and do not commit it to git.
+
+## Buy the number
+
+1. Phone Numbers, then Buy a number.
+2. Country: United States. Type: local. Capabilities: Voice and SMS. Search the client's area code. For a North Alabama shop, 256 is the example. Use their area code, not yours, unless they asked for yours.
+3. Buy one number. Name it in your notes with the client name the same day. An unnamed number is how you text the wrong shop later.
+4. Confirm the number can send SMS. Some local numbers need a different purchase if SMS was not selected. Do not discover that the week you launch texts.
+
+You are not registering A2P in this lesson. You also are not sending real customer texts yet. Buying an SMS-capable number is the prerequisite. Module 4 is the registration, and it takes days, sometimes longer. Start it as soon as you know the legal business name. Do not wait for the perfect prompt.
+
+## Point voice at the agent
+
+On the number, "A call comes in" is a webhook, HTTP POST.
+
+- ElevenLabs path: import the number from their phone-number screen with your Account SID and a Twilio token or key. Assign this client's agent to this number. Their side updates the voice URL. Open the Twilio number afterward and confirm the voice URL is no longer empty. If import fails, the usual cause is the token, a trial account, or the number already pointed at another app.
+- ConversationRelay path: set the voice URL to your own TwiML route. The route returns the XML in the next section. Status callbacks for the call can point at the same app, on a different path, so you know when the call ended.
+
+Set the HTTP method to POST in both cases.
+
+## ConversationRelay TwiML, example
+
+This is an example route response. It plays a recording notice, starts a recording the way ConversationRelay requires, then connects the relay. `record` on the Calls REST API is ignored for this product. The `Record` verb by itself is voicemail, which is the wrong tool. Confirm attribute names in the current Twilio docs if a field is rejected.
+
+```javascript
+const { VoiceResponse } = require("twilio").twiml;
+
+function voiceTwiml() {
+  const response = new VoiceResponse();
+  response.say(
+    "This call may be recorded so the office can keep a summary."
+  );
+  const start = response.start();
+  start.recording({
+    channels: "dual",
+    recordingStatusCallback: "https://your-app.vercel.app/api/recording-status",
+    recordingStatusCallbackEvent: ["completed"],
+  });
+  const connect = response.connect({
+    action: "https://your-app.vercel.app/api/voice/after-relay",
+  });
+  connect.conversationRelay({
+    url: "wss://your-app.vercel.app/ws/voice",
+    welcomeGreeting:
+      "Thanks for calling Red Clay Heating and Air. This is Ava, the AI receptionist.",
+    voice: "en-US-Neural2-F",
+    language: "en-US",
+    transcriptionProvider: "deepgram",
+    speechModel: "nova-2-phonecall",
+    interruptByDtmf: true,
+  });
+  return response.toString();
+}
+```
+
+Replace the host, the greeting, and the voice. The WebSocket must be `wss`. If it drops, the call drops. The `action` URL is where you return more TwiML after the relay ends, including a transfer. Lesson 3 covers when to transfer. ConversationRelay does not text anyone. Your webhook does.
+
+Onboarding for ConversationRelay is in the Twilio console under Voice. New accounts do not get it the hour they sign up. ElevenLabs as the TTS voice inside ConversationRelay also has to be enabled on the Twilio account, and it wants a voice id, not a friendly name. If you do not want that puzzle yet, use ElevenLabs Conversational AI for the whole agent and skip this TwiML.
+
+## Forwarding from the shop's real number
+
+Do not memorize a star code from a blog. Codes differ by carrier, and a wrong one can forward a line you cannot undo from your desk.
+
+1. Ask the carrier that bills the shop's main number for two procedures: forward when busy or unanswered, and forward all calls. Write down the enable code and the cancel code they give you.
+2. Put both codes in the client folder before you turn anything on.
+3. Stand with the owner. Forward one test. Call the published number from your cell. You should hit Ava, and the owner should see the handset behave the way the carrier described.
+4. Cancel the forward before you leave if you are not launching today. Test forwards that stay on over a weekend are how you answer real customers by accident.
+
+Twilio's voice webhook may include a `ForwardedFrom` field when the carrier sends it. Do not depend on it to decide which client you are serving. One number per client makes that guess unnecessary.
+
+Choose with the owner:
+
+- Overflow only: busy and no-answer. Better for a first week while staff still answer.
+- All calls: the agent is the front desk, including Tuesday at 10 a.m. This matches a 24-hour offer. Staff need to know.
+
+## A test that is done
+
+- [ ] The account is upgraded, and a usage alert exists.
+- [ ] The number is local, voice, and SMS, in the right area code, named for the client.
+- [ ] You called it and heard the greeting, not a trial banner.
+- [ ] You know the cancel-forward code, and forwarding is off until go-live.
+- [ ] The voice URL is the vendor or your TwiML route, method POST.
+
+Next, the words the agent is allowed to say.

@@ -1,0 +1,60 @@
+---
+title: "Recording, and saying who is on the phone"
+description: "A notice at the start of recorded calls, the right Twilio verb, and an AI disclosure."
+module: 4
+moduleTitle: "Compliance"
+moduleSlug: compliance
+lesson: 3
+---
+
+Callers and clients live in more than one state. Some states are one-party consent for recordings. Some require everyone on the call to know. This lesson will not sort you into a state and declare you safe. The practical rule in this playbook: if you record, play a notice before the conversation, and let the client's lawyer decide whether recording stays on.
+
+Alabama, where the example service operates, is not a shortcut for a caller who is somewhere else, or for a client who is. Do not skip the notice because of where you sit.
+
+## The sentence
+
+Example, which you edit with the client:
+
+```
+This call may be recorded so the office can keep a summary.
+```
+
+Put it in the TwiML `Say` before you connect the agent, and put a matching line in the agent's first seconds if the vendor plays its own greeting first. One notice, early, in language a person can understand. A notice after you have already collected the address is late.
+
+If the client does not want recording, do not start one. You can still take a transcript from the voice agent's text if that vendor stores conversation text. That transcript is still personal data. Treat it with the same retention rule even when there is no audio file. Ask counsel whether the notice should mention the transcript too. An example expansion: "This call may be recorded and transcribed so the office can keep a summary."
+
+## How Twilio actually records this product
+
+Use the method that matches the call.
+
+- Two people bridged with `Dial`: record on the dial, dual channel if you want the caller and the agent separated. Do not use the `Record` verb for this. That verb records the caller like voicemail and then moves on. It is the wrong tool for a live conversation.
+- ConversationRelay: start a recording with `Start` and `Recording` before `Connect`. The REST API flag to record the call is ignored on this path. The previous module's TwiML example is the pattern.
+- ElevenLabs Conversational AI: recording may be a setting on their side when they own the call. Read their current switch. If they record, you still need the notice in the greeting, because their toggle does not speak for you.
+
+Store the recording URL in the client folder, not in a public bucket. Limit who can open it. A contractor who QA's one client should not have a link that lists every client.
+
+## Retention and deletion
+
+Pick a window in the proposal. An example window is 30 days, then delete, unless the client asks you to keep a specific call. When the client writes "delete Jordan's call from Tuesday," you delete the audio you stored and the transcript in your app. You may not be able to delete Twilio's message logs on your own schedule. Say that plainly to the client rather than promising a perfect erasure you cannot perform. GDPR adds more duties if you have EU callers. If you do not intend to serve the EU, do not pretend the US checklist covered it. Ask counsel.
+
+Pause or do not record if a caller starts reading a card number. Better: the prompt forbids card numbers, and you do not take payment on this line at all.
+
+## Saying it is an AI
+
+The FCC has treated AI-generated voices in robocalls as covered by the TCPA. This product is not that robocall. It answers a number the person dialed. The legal treatment is not identical, and this sentence is not a conclusion about your call. It is a reason to be conservative.
+
+Default in this playbook, matching the public Ava behavior: the greeting says it is an AI receptionist for the business, and if asked "are you a real person?" it says it is the AI receptionist. It still answers for the business. It uses the shop's name, hours, and questions. It does not impersonate a staff member.
+
+Some states regulate bots that mislead people in a commercial setting. Have the client's counsel approve the greeting. If they want a different disclosure, use theirs and keep it in the prompt and the first message so they cannot drift apart.
+
+Do not add a joke disclosure. "Haha, I am kind of a robot" is how a caller decides you hid it.
+
+## Checklist
+
+- [ ] Recording is either off, or the notice plays before questions.
+- [ ] You used `Start`/`Recording` or `Dial` record, not the voicemail `Record` verb, for live calls.
+- [ ] Recordings are private, and the proposal has a retention window.
+- [ ] The greeting states that the voice is an AI receptionist, unless counsel wrote a different line and you pasted that line.
+- [ ] A test call you recorded actually contains the notice at the start. Listen to it.
+
+The last lesson in this module is what you may send, and when.

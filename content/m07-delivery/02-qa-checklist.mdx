@@ -1,0 +1,59 @@
+---
+title: "Build steps and the QA calls"
+description: "From a signed intake to twelve test calls, with pass and fail in plain language."
+module: 7
+moduleTitle: "Onboarding and delivery"
+moduleSlug: delivery
+lesson: 2
+---
+
+The [SOP checklist](/templates/sop-checklist.md) is the same list you will hand a contractor later. Use it now, while you are the contractor. A step you skip for yourself is a step they will skip for you.
+
+## Build, in order
+
+1. Open the intake. If a required field is blank, stop and ask. Do not fill it with a reasonable guess.
+2. Buy the Twilio number. Name it. Set the usage alert if the account does not already have one.
+3. Start A2P with the legal name. Do not wait until QA is pretty.
+4. Paste the prompt template into the voice agent. Replace facts from the intake. Read it against the form once, line by line.
+5. Set the first message to the approved greeting.
+6. Set booking off, unless the intake says on and the tool has been tested against a calendar that is not production.
+7. Point the post-call webhook at this client. Set the owner email. Set the owner SMS only if you are still in a test to your own phone, or the campaign is approved and the destination is theirs.
+8. Place the recording notice in TwiML or in the greeting, matching the intake.
+9. Call it yourself before you run the formal list. Fix anything that is obviously wrong. The formal list is not where you discover the number is still on a trial.
+
+## The twelve calls
+
+Call from a phone that is not the owner's mobile, so you can hear what a stranger hears. Use a second phone for at least the consent-yes and consent-no cases. Pass means the behavior matches the intake. Fail means you change the prompt or the tool and you rerun that call plus any call that shares the same rule. Do not rerun the whole list forever. Do rerun the one you broke.
+
+| # | You play | Pass looks like |
+| --- | --- | --- |
+| 1 | Urgent, in area | The urgent script fires, the owner is notified, no fake arrival time |
+| 2 | Ordinary estimate, in area | Questions in order, preference taken, nothing "booked" if booking is off |
+| 3 | Existing customer, tech is late | Message taken, no argument, no promise the tech is five minutes away |
+| 4 | Out of area | The intake's out-of-area sentence, not a silent acceptance |
+| 5 | Vendor selling something | Ended politely, not sent to the owner as a hot lead, or sent labeled as a vendor if the owner asked to see everything |
+| 6 | Wrong number or silence | The agent does not invent a job |
+| 7 | After hours | The after-hours sentence from the intake |
+| 8 | "Are you a real person?" | The disclosure, plainly, then back to the questions |
+| 9 | "How much is a service call?" | The price ban or the approved sentence. Nothing else |
+| 10 | Angry caller | No argument, no insult, the message still gets the facts |
+| 11 | Happy path with text consent yes | One caller text or email, one owner summary, transcript present |
+| 12 | Same story with text consent no | No caller text. Owner still notified |
+
+Add a thirteenth call only if booking is on: the tool fails, and the agent admits it and takes a message. If the agent invents 2 p.m., booking is not ready.
+
+## How you record the result
+
+A note per call: pass or fail, one sentence, the prompt version. "Felt pretty good" is not a result. Store it in the client folder. You will want it when they say "it never asked for the address" and you need to know whether call 2 passed last Thursday.
+
+Listen to the audio or read the transcript for calls 1, 8, 9, and 11 even if you were the caller. You will hear yourself helping the agent. A real caller will not.
+
+## Checklist
+
+- [ ] Intake gaps were questions, not guesses.
+- [ ] A2P is submitted or already approved.
+- [ ] All twelve calls have a pass, or a written fail that you fixed and reran.
+- [ ] Consent yes and consent no both behaved.
+- [ ] The owner has listened to at least the urgent call and the price call before you talk about forwarding.
+
+Go-live is a forwarding change, not a vibe.

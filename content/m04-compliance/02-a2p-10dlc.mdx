@@ -1,0 +1,79 @@
+---
+title: "Register A2P 10DLC before you text"
+description: "Brand, campaign, opt-in language, and why each shop is its own brand."
+module: 4
+moduleTitle: "Compliance"
+moduleSlug: compliance
+lesson: 2
+---
+
+A2P 10DLC is the US program for application texting on local 10-digit numbers. Skip it and the messages fail or sit in a filter. Twilio documents the flow as a Trust Hub customer profile, then a brand, then a campaign, then the number on a messaging service. Read the current Twilio A2P quickstart the week you file. The steps below are the shape of that flow so you are not surprised. They are not legal advice.
+
+Timelines move. A brand can come back in minutes. A campaign review is often described in Twilio's own material as on the order of 10 to 15 business days. Plan the client's go-live email path around that, not around a same-day text launch.
+
+## Who the brand is
+
+If the text says "Red Clay Heating," the brand should be Red Clay's legal business, not your agency. Reviewers compare the brand, the website, and the samples. A mismatch is a common rejection.
+
+If you own the Twilio account and text on behalf of clients, you are in ISV territory: a primary profile for your business, then a secondary customer profile and a brand for each client. Confirm the current ISV path in Twilio's docs. Do not register one campaign under your agency name and then send as ten different shops. That is the failure mode this lesson exists to prevent.
+
+You will need the EIN and the legal name to match. "Red Clay LLC" versus "Red Clay Heating and Air LLC" is enough to get a rejection. Ask the owner for a tax document and type what it says.
+
+Sole proprietors have a smaller, more limited path. If the shop is a sole prop, say so at the start. Do not guess.
+
+## The campaign you are actually filing
+
+For this product, describe a narrow use case:
+
+```
+After a person calls the business and agrees on the call to receive a text, we send one confirmation that the call was received and that any visit is not booked unless the office confirmed it. Separately, we send the business owner an operational summary of that call, including a short transcript. Owners opt in through the service agreement. This is not a marketing list.
+```
+
+That paragraph is an example you will edit. If you later send review requests, those are marketing. They need their own consent and they may change the use case to a mixed campaign. Do not hide them in the customer-care samples. Module 8 keeps them off this campaign until you mean it.
+
+Sample messages must match the description and should include the opt-out. Use the caller text and the owner text from the webhook lesson, with the real business name. Count them. If you said you send two kinds of messages, show two samples.
+
+## The opt-in, which is where campaigns die
+
+The message-flow field is what a reviewer tries to follow. Vague "they sign up on our website" gets rejected. For this service, the opt-in is verbal, on the call, and you should be ready to show the script.
+
+Example script, which you already put in the prompt:
+
+```
+I can text this number a short confirmation that we got your call. Message and data rates may apply. You can reply STOP to opt out. Is that okay?
+```
+
+In the campaign, describe it as a verbal opt-in during an inbound call, quote the script, and say you store the yes or no with the call id. Also say the owner opts in through the service agreement for operational summaries. Consent to a call summary is not consent to a promotion. Write those as two methods if you send both.
+
+Twilio's guidance has asked for message frequency, a "message and data rates may apply" line, and a public link the reviewer can open. A verbal script has no webpage. Provide the script in the field and a public page on your site that shows the same words, plus your privacy policy and terms. Do not use a public link shortener. Reviewers have rejected those.
+
+A privacy policy for the texting program should say what you collect and that mobile information is not shared with third parties for their marketing. Your course site's privacy page is about this course. The client's texting program needs its own page, or a page you host for them, that says that. Do not point a reviewer at a policy that never mentions texting.
+
+Terms for the program should name the business, say that message and data rates may apply, say how often messages come (for this product: one confirmation after a call they agreed to, not a monthly newsletter), give a support contact, and show HELP and STOP. Carriers are not liable for delayed messages. That sentence shows up in carrier-facing terms for a reason. Have the lawyer read the page before you submit the URL.
+
+## After it is approved
+
+1. Create a messaging service.
+2. Attach the approved campaign.
+3. Attach this client's number.
+4. Send the two samples to your phone.
+5. Reply STOP from a test handset and confirm the next send to that handset does not go out.
+6. Reply START or the vendor's opt-in keyword only if you intend to test again, and only on a phone you control.
+
+Twilio can intercept STOP and HELP when you send through the messaging service. Still store the opt-out in your own database. A second code path that "just sends a quick text" will miss the platform opt-out and get you in trouble.
+
+## When it comes back rejected
+
+Read the rejection note. The usual fixes are: sample messages that do not match the use case, an opt-in the reviewer cannot see, a privacy policy that says you do share data, a brand name that does not match the EIN paperwork, or a link that requires a login. Fix the thing they named and resubmit. Do not open a second campaign to "try a different story" for the same number.
+
+## Checklist
+
+- [ ] The brand is the client's legal business, spelled as the tax record spells it.
+- [ ] You are on the ISV or direct path Twilio currently documents, and you know which.
+- [ ] Samples include STOP and match the two messages you really send.
+- [ ] The verbal script is in the message-flow field and on a public page.
+- [ ] Privacy language says mobile numbers are not shared for third-party marketing.
+- [ ] You tested STOP on your own phone after approval.
+- [ ] Customer texts stay off until that test passes.
+
+Recording is a separate decision. Do it on purpose.

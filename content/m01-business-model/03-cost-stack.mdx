@@ -1,0 +1,74 @@
+---
+title: "What one line costs you to run"
+description: "Twilio, the voice agent, registration fees, and your time, with rates you must recheck."
+module: 1
+moduleTitle: "The business model and the math"
+moduleSlug: business-model
+lesson: 3
+---
+
+Gross is not profit. A line that answers 200 minutes and sends a handful of texts can be cheap next to a $397 fee, and it can also surprise you if you promised unlimited minutes or if registration is not done and the texts never arrive.
+
+Every dollar below is an example rate or a placeholder. Twilio list prices, carrier surcharges, A2P fees, and voice-agent prices change. Replace them with the invoice in front of you. The [calculator CSV](/templates/pricing-calculator.csv) has the same placeholders and says so in the notes column.
+
+## The stack you pay for
+
+For one client, budget these pieces:
+
+1. A US local Twilio number with voice and SMS. A commonly cited list price has been about $1.15 a month. Recheck it.
+2. Inbound voice minutes on that number. A commonly cited US local list price has been about $0.0085 a minute. Recheck it. Forwarded calls still use your Twilio minutes once they hit your number.
+3. Outbound SMS segments. A commonly cited US outbound list price has been about $0.0083 a segment, plus carrier surcharges that are not in that figure. A long transcript is many segments. Recheck it.
+4. A2P 10DLC brand and campaign fees. These are not optional if you text from a US local number. Put a placeholder of $15 a month per campaign in the sheet until you read Twilio's current fee table. The real number may be lower or higher, and there is often a one-time brand fee too.
+5. The voice agent. This playbook does not bake in a vendor's current rate, because ElevenLabs and the LLM behind ConversationRelay both change prices. The sheet uses $0.08 a minute as a replace-me placeholder. Write the rate from your invoice over the top of it.
+6. Vercel for the webhook. A small route that sends two messages per call fits a modest plan. Confirm what you pay.
+7. Stripe, only if you use it to bill the client. Stripe's fee comes out of the money you collect. It is not a Twilio cost.
+
+## One client, example arithmetic
+
+<Callout type="example" title="Replace every rate before you trust the total">
+Assume 200 answered minutes and 80 SMS segments in a month. These volumes are assumptions for the illustration, not a typical client.
+
+Number: 1.15
+Voice: 200 times 0.0085 = 1.70
+SMS: 80 times 0.0083 = 0.66
+A2P placeholder: 15
+Voice-agent placeholder: 200 times 0.08 = 16
+
+Example direct cost: about $34.51 before tax, surcharges, and failed-message retries.
+
+Against an example Core fee of $397, the leftover before your labor is about $362. That leftover is not profit until you subtract the hours below, refunds, and any overage your vendor bills you that the client does not pay.
+</Callout>
+
+Labor example: half an hour of QA at an internal cost of $40 an hour is $20. Your internal cost is whatever you decide an hour of your time costs. It is not a bill rate and not a salary claim.
+
+Ten clients at that same example direct cost is about $345, plus about $200 of QA time if each one takes half an hour at $40. Set next to the illustration gross from the previous lesson (8 times 397 plus 2 times 789 = 4,754), the leftover in the illustration is about $4,209. Read that sentence again with the word illustration in it. It is not a revenue projection. It ignores annual plans, failed payments, the month a client pauses, and a week where you rewrite a prompt for three hours.
+
+## Where people underprice
+
+- Unlimited minutes. A shop that runs radio ads can burn a voice-agent bill past the monthly fee. Write a bucket and an overage rate.
+- Transcripts by SMS with no length cap. A 10-minute call transcribed into a text can be dozens of segments. Send a short summary by SMS and put the full transcript in email or a private link.
+- Two brands on one campaign. If the text says "Red Clay Heating" and the registered brand is your agency, the campaign is the wrong shape. Module 4 covers this. The fee is also per brand, not "one fee for the whole agency" in the usual ISV setup.
+- Trial accounts. A Twilio trial that talks over your greeting, or a voice agent on a free tier that stops at 10 minutes, is not a client line.
+- Your time during launch week. The first five business days are daily checks. That is delivery cost, not "free because the monthly fee starts later."
+
+## A monthly cost card
+
+Keep one card per client. Update it when an invoice arrives, not when you remember.
+
+- Client name and Twilio number
+- Plan name, monthly fee, minute bucket, overage rate you charge
+- Minutes used, from the voice vendor
+- SMS segments sent
+- Vendor dollars this month
+- Hours you spent
+- One line: would you sell this plan again at this price
+
+## Checklist
+
+- [ ] The calculator's voice-agent rate is your invoice, not 0.08, before you show it to anyone.
+- [ ] You rechecked the Twilio number, minute, and SMS figures you plan to quote.
+- [ ] You have a line for A2P fees, even if the amount is still "look up."
+- [ ] The proposal has a minute cap.
+- [ ] Transcripts that do not fit in one or two SMS segments go by email or a link.
+
+Next: make the offer the same shape every time, so this math stays true.

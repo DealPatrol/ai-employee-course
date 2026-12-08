@@ -1,0 +1,26 @@
+line,label,example_value,unit,notes
+1,Your Core monthly price,397,usd,Example price point. Replace with the price you will say out loud.
+2,Your higher-plan monthly price,789,usd,Example price point. The public Elite plan has used this number. Recheck before you quote their plan. Replace it if your price is different.
+3,Signed clients on Core,0,count,Leave at zero until someone has signed. Do not type a hope here.
+4,Signed clients on the higher plan,0,count,Leave at zero until someone has signed.
+5,Included minutes you promise on Core,300,minutes,Example bucket from a published plan description. Recheck the live page or write your own bucket.
+6,Included minutes you promise on the higher plan,1000,minutes,Example bucket from a published plan description. Recheck before quoting.
+7,Overage you charge after the Core bucket,0.35,usd per minute,Example. Recheck before you attribute it to a live plan.
+8,Overage you charge after the higher-plan bucket,0.25,usd per minute,Example. Recheck before you attribute it to a live plan.
+9,Your cost per AI minute,0.08,usd,PLACEHOLDER. Replace with your voice-vendor invoice. This is not a vendor's published rate.
+10,Twilio local number,1.15,usd per month,Example list price that has been cited for a US local number. Recheck Twilio before you rely on it.
+11,Twilio inbound voice,0.0085,usd per minute,Example US local list price. Recheck Twilio. Forwarded calls still use your minutes.
+12,Twilio outbound SMS,0.0083,usd per segment,Example US list price. Carrier surcharges are extra. Recheck Twilio.
+13,A2P campaign fee placeholder,15,usd per month per brand,PLACEHOLDER. Read the current Twilio and campaign fee table. One-time brand fees are extra and not in this row.
+14,Expected answered minutes per client,200,minutes,Assumption for the illustration rows only. Not a typical client and not a forecast.
+15,SMS segments per client,80,segments,Assumption for the illustration rows only. Long transcripts will be higher. Cap them.
+16,QA hours per client per month,0.5,hours,Example operating assumption.
+17,Your internal cost per hour,40,usd,What an hour costs you. Not a bill rate and not a salary claim.
+18,illustration Core clients,8,count,ILLUSTRATION ONLY. Not your pipeline. Used by rows 21-25.
+19,illustration higher-plan clients,2,count,ILLUSTRATION ONLY. Not your pipeline. Used by rows 21-25.
+20,illustration client total,10,count,8 plus 2. Arithmetic check for the illustration. Not a goal.
+21,illustration monthly gross,4754,usd,"Check value: 8*397 + 2*789. Formula if you rebuild it: illustration_core_clients * core_price + illustration_higher_clients * higher_price. This is not a forecast."
+22,illustration direct cost per client,34.514,usd,"Check value using rows 10-15: 1.15 + (200*0.0085) + (80*0.0083) + 15 + (200*0.08) = 34.514. Replace inputs and recalculate. Ignore this check value after you edit."
+23,illustration direct cost for 10,345.14,usd,Check value: 10 * 34.514. Illustration only.
+24,illustration QA labor for 10,200,usd,Check value: 10 * 0.5 * 40. Illustration only.
+25,illustration leftover after those costs,4208.86,usd,"Check value: 4754 - 345.14 - 200. Illustration arithmetic only. It ignores taxes, refunds, failed payments, overage you eat, and setup time."

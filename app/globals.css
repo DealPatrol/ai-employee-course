@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f4efe6;
+  --paper-2: #e8e0d1;
+  --ink: #1b1612;
+  --ink-soft: #5e564c;
+  --line: #d4cbb8;
+  --brass: #f0d7a2;
+  --brass-deep: #8a6424;
+  --pine: #1c3b32;
+  --pine-2: #142b25;
+  --signal: #9d3018;
+  --card: #fbf8f2;
+  --good: #1f5a40;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-brass: var(--brass);
+  --color-brass-deep: var(--brass-deep);
+  --color-pine: var(--pine);
+  --color-pine-2: var(--pine-2);
+  --color-signal: var(--signal);
+  --color-card: var(--card);
+  --color-good: var(--good);
+  --font-sans: var(--font-outfit), "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), "Iowan Old Style", Palatino, Georgia, serif;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #e7c98a;
+  color: var(--pine-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass-deep);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.4rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--signal);
+  color: #fff8f4;
+}
+
+.btn-primary:hover {
+  background: #821f0c;
+}
+
+.btn-pine {
+  background: var(--pine);
+  color: #f7f1e6;
+}
+
+.btn-pine:hover {
+  background: var(--pine-2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.btn-ghost:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.lesson {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.lesson > * + * {
+  margin-top: 1rem;
+}
+
+.lesson h2,
+.lesson h3 {
+  font-family: var(--font-display), Georgia, serif;
+  line-height: 1.2;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.lesson h2 {
+  margin-top: 2.4rem;
+  font-size: 1.75rem;
+}
+
+.lesson h3 {
+  margin-top: 1.8rem;
+  font-size: 1.3rem;
+}
+
+.lesson ul,
+.lesson ol {
+  padding-left: 1.25rem;
+}
+
+.lesson ul {
+  list-style: disc;
+}
+
+.lesson ol {
+  list-style: decimal;
+}
+
+.lesson li + li {
+  margin-top: 0.35rem;
+}
+
+.lesson a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lesson strong {
+  font-weight: 650;
+}
+
+.lesson blockquote {
+  border-left: 3px solid var(--brass-deep);
+  padding-left: 1rem;
+  color: var(--ink-soft);
+}
+
+.lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.lesson th,
+.lesson td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lesson th {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lesson-pre {
+  overflow-x: auto;
+  border-radius: 0.85rem;
+  background: var(--pine-2);
+  color: #f6f0e6;
+  padding: 1rem 1.1rem;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.lesson :not(pre) > code {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--paper-2);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+.lesson input[type="checkbox"] {
+  accent-color: var(--pine);
+  margin-right: 0.45rem;
+}
+
+.callout {
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.callout-example {
+  background: #f8f1dc;
+}
+
+.callout-warning {
+  background: #f8ebe4;
+}
+
+.callout-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+}
+
+.callout-warning .callout-kicker {
+  color: var(--signal);
+}
+
+.plate {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}

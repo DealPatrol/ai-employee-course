@@ -1,0 +1,163 @@
+---
+title: "Post-call texts and the webhook"
+description: "A worked webhook that texts the caller and the owner after the call, with idempotency and an email fallback."
+module: 3
+moduleTitle: "Building the AI receptionist"
+moduleSlug: build
+lesson: 4
+---
+
+When the call ends, two things should happen. The owner gets the name, the number, the problem, and the transcript or a short version of it. The caller gets a short confirmation only if they agreed on the call. This lesson is the example handler. It is not legal advice, and it will not pass carrier review by itself. Module 4 is the registration those texts require.
+
+Until the campaign is approved, send the same fields by email. The public Ava offer does that today and says texts turn on after registration. Swapping email for SMS later is a small change if the fields are already clean.
+
+## What you send
+
+Caller text, example, under 160 characters if you can manage it so it stays one segment. This sample is a bit longer, so count the segments before you promise a cost.
+
+```
+Red Clay Heating: we got your call about the air not cooling. The office will confirm any visit. This is not a confirmed appointment. Reply STOP to opt out. Reply HELP for help.
+```
+
+Owner text, example. Keep it to a summary when the transcript is long. Put the full transcript in email or behind a private link. A novel in SMS is a carrier bill and a bad page for the owner on a roof.
+
+```
+Red Clay lead. Jordan Lee, +12565550198, 12 Pine St, Hanceville. No cool air, homeowner, uncomfortable not an emergency. Prefers tomorrow morning. Not booked. Caller agreed to a text. Transcript: caller said the system runs but blows warm. Agent took name and address.
+Reply STOP to opt out.
+```
+
+Use the shop's name, not yours, only if that name matches the registered brand. Module 4 is why.
+
+If the caller said no to the text, skip the caller message. Still notify the owner. The owner is your client and asked for operational messages in the agreement. Their message still includes STOP, because the samples you file for the campaign should show an opt-out.
+
+## Example payload
+
+Vendors change field names. Normalize into this shape before you send anything. The JSON below is an example of a normalized body, not a promise that ElevenLabs or Twilio uses these keys.
+
+```json
+{
+  "callId": "CA123example",
+  "callerNumber": "+12565550198",
+  "callerAgreedToText": true,
+  "callerName": "Jordan Lee",
+  "summary": "No cool air, homeowner, prefers tomorrow morning. Not booked.",
+  "transcript": "Agent: Thanks for calling... Caller: The air is blowing warm."
+}
+```
+
+An ElevenLabs post-call webhook is often a JSON document with a type, a transcript array of turns, and metadata that includes the phone call. A Twilio status callback is form fields such as `CallSid`, `CallStatus`, `From`, and `To`, and it does not include your transcript unless you stored one during the call. Write a small function that maps whichever one you use into the shape above. Confirm the live field names in the current docs the week you build it. Do not ship a mapper you have not logged against a real test call.
+
+## Example handler
+
+This is a Next.js route example. The in-memory `seen` set shows the idempotency check. On Vercel it does not survive another instance or a cold start. Replace it with a database, KV, or a unique constraint on `callId` before a client depends on it. The shared secret is a stand-in. If the request is a Twilio callback, validate `X-Twilio-Signature` with the Twilio helper instead of, or in addition to, this header. Compare secrets with a hash, not with a raw string compare, in anything you ship. This example keeps the compare obvious so you can read it.
+
+```typescript
+import { NextResponse } from "next/server";
+import twilio from "twilio";
+
+export const runtime = "nodejs";
+
+type PostCall = {
+  callId: string;
+  callerNumber: string;
+  callerAgreedToText: boolean;
+  callerName: string;
+  summary: string;
+  transcript: string;
+};
+
+const seen = new Set<string>();
+
+function callerText(body: PostCall) {
+  return [
+    "Red Clay Heating: we got your call.",
+    body.summary,
+    "This is not a confirmed appointment unless the office already said so.",
+    "Reply STOP to opt out. Reply HELP for help.",
+  ].join(" ");
+}
+
+function ownerText(body: PostCall) {
+  const transcript =
+    body.transcript.length > 320
+      ? body.transcript.slice(0, 320) + "…"
+      : body.transcript;
+  return [
+    `Red Clay lead. ${body.callerName}, ${body.callerNumber}.`,
+    body.summary,
+    body.callerAgreedToText ? "Caller agreed to a text." : "Caller declined a text.",
+    `Transcript: ${transcript}`,
+    "Reply STOP to opt out.",
+  ].join(" ");
+}
+
+export async function POST(request: Request) {
+  const secret = process.env.POST_CALL_WEBHOOK_SECRET;
+  const provided = request.headers.get("x-webhook-secret");
+  if (!secret || provided !== secret) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const body = (await request.json()) as PostCall;
+  if (!body.callId || !body.callerNumber) {
+    return NextResponse.json({ error: "Missing call fields" }, { status: 400 });
+  }
+  if (seen.has(body.callId)) {
+    return NextResponse.json({ ok: true, duplicate: true });
+  }
+  seen.add(body.callId);
+
+  const client = twilio(
+    process.env.TWILIO_ACCOUNT_SID,
+    process.env.TWILIO_AUTH_TOKEN
+  );
+  const from = process.env.TWILIO_SMS_FROM;
+  if (!from) {
+    return NextResponse.json({ error: "Missing from number" }, { status: 500 });
+  }
+
+  if (body.callerAgreedToText) {
+    await client.messages.create({
+      to: body.callerNumber,
+      from,
+      body: callerText(body),
+    });
+  }
+
+  const owner = process.env.OWNER_SMS_TO;
+  if (!owner) {
+    return NextResponse.json({ error: "Missing owner number" }, { status: 500 });
+  }
+  await client.messages.create({
+    to: owner,
+    from,
+    body: ownerText(body),
+  });
+
+  return NextResponse.json({ ok: true });
+}
+```
+
+Deploy that route to Vercel. Put the URL in the voice agent's post-call webhook, or call it from your ConversationRelay code when the call reaches a completed status and you have stored the transcript. Set `POST_CALL_WEBHOOK_SECRET` in the Vercel project and send the same value in the header. Do not put the secret in the prompt.
+
+## Test plan
+
+1. Post the example JSON to the route from your own machine with the header. Use your phone as both `callerNumber` and `OWNER_SMS_TO`.
+2. Confirm two texts, in the right order, with STOP on both.
+3. Post the same `callId` again. Confirm the route returns `duplicate` and your phone stays quiet.
+4. Post again with `callerAgreedToText` set to false. Confirm only the owner text sends.
+5. Turn the secret header off. Confirm you get a 401 and no text.
+6. Read the Twilio message log. If you see error 30034, the number is not on an approved campaign yet. Stop texting customers. Use email. Finish module 4.
+
+Avoid emoji in these texts. Emoji can force a more expensive encoding and split the message into more segments.
+
+## Checklist
+
+- [ ] The owner message has name, callback, problem, booked or not, and a transcript that is short enough to read on a phone.
+- [ ] The caller message does not say an appointment is confirmed unless your tool saved one.
+- [ ] Consent false means no caller text.
+- [ ] The same call id cannot send twice.
+- [ ] Email works before you depend on SMS.
+- [ ] Secrets are in the host's environment, not in the repo.
+
+You can build the line. You still cannot text real callers until the next module.
