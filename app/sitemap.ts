@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const lessons = await getLessons();
   const preview = lessons.find((lesson) => lesson.preview);
-  const paths = ["/", "/learn", "/privacy", "/terms", preview?.href].filter((path): path is string => Boolean(path));
+  const paths = ["/", "/learn", "/offer-builder", "/privacy", "/terms", preview?.href].filter((path): path is string => Boolean(path));
 
   return paths.map((path) => ({
     url: absoluteUrl(path),
