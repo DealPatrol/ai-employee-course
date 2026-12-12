@@ -5,6 +5,7 @@ const links = [
   { href: "/#curriculum", label: "Curriculum" },
   { href: "/#included", label: "Included" },
   { href: "/#author", label: "Author" },
+  { href: "/offer-builder", label: "Offer builder" },
   { href: "/#price", label: courseConfig.priceLabel },
 ];
 
