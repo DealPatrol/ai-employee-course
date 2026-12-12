@@ -33,7 +33,9 @@ export function funnelMath(i: OfferInput) {
   const clients = avg > 0 ? Math.ceil(i.goal / avg) : 0;
   const demos = i.closeRate > 0 ? Math.ceil(clients / (i.closeRate / 100)) : 0;
   const conversations = i.bookRate > 0 ? Math.ceil(demos / (i.bookRate / 100)) : 0;
-  return { avg, clients, demos, conversations };
+  // A positive goal can't be reached with a zero price, close rate, or booking rate.
+  const infeasible = i.goal > 0 && (avg <= 0 || i.closeRate <= 0 || i.bookRate <= 0);
+  return { avg, clients, demos, conversations, infeasible };
 }
 
 export function salesCopy(i: OfferInput): string {
@@ -44,7 +46,7 @@ export function salesCopy(i: OfferInput): string {
     "Every call your " + n + " shop misses in " + t + " is a job for the shop that picked up.",
     "",
     "SUBHEAD",
-    "An AI receptionist answers 24/7, asks your questions, and texts you the job details before the caller hangs up.",
+    "An AI receptionist answers 24/7, asks your questions, and texts you the job details right after the call ends.",
     "",
     "OFFER",
     "$" + i.core + "/month" + (i.setup ? ", $" + i.setup + " setup" : ", no setup fee") + ", month to month. Try the demo line first.",

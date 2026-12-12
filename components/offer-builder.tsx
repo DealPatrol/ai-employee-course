@@ -12,7 +12,10 @@ export function OfferBuilder({ core, higher }: { core: number; higher: number })
   const [goal, setGoal] = useState("10000");
   const [closeRate, setClose] = useState("25");
   const [bookRate, setBook] = useState("10");
-  const n = (v: string) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+  const n = (v: string) => {
+    const x = Number(v.replace(/[$,%\s]/g, ""));
+    return Number.isFinite(x) ? x : 0;
+  };
   const input: OfferInput = { niche: niche.trim(), town: town.trim(), core: n(coreP), higher: n(higherP), setup: n(setup), goal: n(goal), closeRate: n(closeRate), bookRate: n(bookRate) };
   const ladder = offerLadder(input);
   const math = funnelMath(input);
@@ -60,7 +63,7 @@ export function OfferBuilder({ core, higher }: { core: number; higher: number })
       <section className="rounded-lg border border-line bg-card p-5 md:p-7">
         <h2 className="font-display text-3xl">What the goal takes</h2>
         <dl className="mt-4 grid gap-3 sm:grid-cols-4">
-          {[["Avg account / mo", "$" + Math.round(math.avg)], ["Clients", String(math.clients)], ["Demos", String(math.demos)], ["Conversations", String(math.conversations)]].map(([k, v]) => (
+          {[["Avg account / mo", "$" + Math.round(math.avg)], ["Clients", String(math.clients)], ["Demos", math.infeasible ? "Not reachable" : String(math.demos)], ["Conversations", math.infeasible ? "Not reachable" : String(math.conversations)]].map(([k, v]) => (
             <div key={k} className="rounded border border-line p-3"><dt className="text-sm text-ink-soft">{k}</dt><dd className="font-display text-3xl">{v}</dd></div>
           ))}
         </dl>
