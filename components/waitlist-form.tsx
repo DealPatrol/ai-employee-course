@@ -33,12 +33,10 @@ export function WaitlistForm() {
       form.reset();
       if (body.forwarded) {
         setStatus("forwarded");
-        setMessage("You're on the list. We'll use this email when checkout is connected.");
+        setMessage("You're on the list. You'll get an email when checkout opens. Lesson 1 is free in the meantime.");
       } else {
         setStatus("unstored");
-        setMessage(
-          "This deployment has no waitlist inbox yet, so the signup was not stored. Set WAITLIST_WEBHOOK_URL to deliver names and emails.",
-        );
+        setMessage("Signups are paused right now, so this one was not saved. Lesson 1 is free to read in the meantime.");
       }
     } catch {
       setStatus("error");
@@ -84,7 +82,7 @@ export function WaitlistForm() {
         </p>
       ) : (
         <p className="text-sm text-ink-soft">
-          No card on this page. The $297 price is a display price until a checkout link is connected.
+          No card needed. Just a name and an email.
         </p>
       )}
     </form>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { courseConfig } from "@/content/course.config";
+import { FREE_LESSON_HREF } from "@/lib/site";
 
 const links = [
   { href: "/#curriculum", label: "Curriculum" },
@@ -23,8 +24,8 @@ export function SiteHeader({ tone = "paper" }: { tone?: "paper" | "pine" }) {
               {link.label}
             </a>
           ))}
-          <Link href="/learn" className={`btn ${onPine ? "btn-ghost" : "btn-pine"} min-h-10 px-4 py-2`}>
-            Read lesson 1
+          <Link href={FREE_LESSON_HREF} className={`btn ${onPine ? "btn-ghost" : "btn-pine"} min-h-10 px-4 py-2`}>
+            Read lesson 1 free
           </Link>
         </nav>
       </div>

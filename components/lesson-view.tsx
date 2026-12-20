@@ -5,6 +5,8 @@ import { AccessForm } from "@/components/access-form";
 import { MarkComplete } from "@/components/mark-complete";
 import { mdxComponents } from "@/components/mdx";
 import type { Lesson } from "@/lib/content";
+import { courseConfig } from "@/content/course.config";
+import { FREE_LESSON_HREF } from "@/lib/site";
 
 export function LessonArticle({
   lesson,
@@ -49,16 +51,49 @@ export function LessonArticle({
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <MarkComplete id={lesson.id} />
           </div>
+          {lesson.preview && !enrolled ? (
+            <aside className="mt-10 rounded-3xl bg-pine p-6 text-paper" aria-labelledby="next-step">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">Next step</p>
+              <h2 id="next-step" className="mt-2 font-display text-3xl leading-tight">
+                That was lesson 1. The playbook has the rest of the build, the pricing, and the scripts.
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[#f4efe6]/85">
+                The rest of the playbook covers the Twilio number and voice agent setup, the post-call text webhook, carrier
+                registration and consent basics, two example packages and a proposal, finding clients with a
+                missed-call audit, email, postcards, and a demo line, then delivery and retention. It comes with the
+                prompt, intake, proposal, outreach, pricing, and QA templates.
+              </p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                <Link href="/#price" className="btn btn-primary">
+                  Get the playbook · {courseConfig.priceLabel}
+                </Link>
+                <Link href="/#curriculum" className="btn btn-ghost">
+                  See all lessons
+                </Link>
+              </div>
+            </aside>
+          ) : null}
         </>
       ) : (
         <div className="mt-8 rounded-3xl bg-card p-5 shadow-[inset_0_0_0_1px_var(--line)]">
           <h2 className="font-display text-2xl">This lesson is locked</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-            The title is visible so you can see the path. The steps, scripts, and checklists unlock with the access
-            code. Module 1, lesson 1 stays open.
+            The title and summary are here so you can see the path. The steps, scripts, and checklists in this lesson
+            come with the full playbook and unlock with your access code. Lesson 1 is free to read.
           </p>
-          <div className="mt-4">
-            <AccessForm next={lesson.href} />
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <Link href="/#price" className="btn btn-primary">
+              Get the playbook · {courseConfig.priceLabel}
+            </Link>
+            <Link href={FREE_LESSON_HREF} className="btn btn-pine">
+              Read lesson 1 free
+            </Link>
+          </div>
+          <div className="mt-6 border-t border-line pt-5">
+            <h3 className="font-display text-xl">Already bought it?</h3>
+            <div className="mt-3">
+              <AccessForm next={lesson.href} />
+            </div>
           </div>
         </div>
       )}

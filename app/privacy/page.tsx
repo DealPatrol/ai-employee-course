@@ -14,22 +14,23 @@ export default function PrivacyPage() {
       <main id="content" className="mx-auto max-w-3xl px-4 py-14 md:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-deep">Privacy</p>
         <h1 className="mt-2 font-display text-5xl leading-tight">Privacy</h1>
-        <p className="mt-4 text-sm text-ink-soft">Last updated December 8, 2026.</p>
+        <p className="mt-4 text-sm text-ink-soft">Last updated December 20, 2026.</p>
         <div className="lesson mt-8">
           <h2>What this site is</h2>
           <p>
-            {courseConfig.title} is a course site. The ${courseConfig.price} price on the sales page is a display
-            price. If a checkout link is configured, that button sends you to a separate site. This site does not
-            create a Stripe product and does not see your card number.
+            {courseConfig.title} is a course site. The buy button sends you to a separate checkout site to pay the $
+            {courseConfig.price} price. This site never sees your card number.
           </p>
           <h2>Waitlist</h2>
           <p>
-            If checkout is not connected, the sales page shows a form for your name and email. There is also a hidden
-            field meant to catch automated signups. If that hidden field is filled, the signup is discarded.
+            Before checkout opens, the sales page may show a form for your name and email. There is also a hidden
+            field meant to catch automated signups. If that hidden field is filled, the signup is discarded. If the
+            page instead shows an email link, your message goes straight to the author&apos;s inbox from your own
+            email app.
           </p>
           <p>
             When the server has an https waitlist inbox configured (WAITLIST_WEBHOOK_URL), the name, email, and course
-            title are sent to that address. When it is not configured, the form says so and the signup is not stored.
+            title are sent to that address. When it is not configured, the form is not shown.
             This site does not keep a database of waitlist emails.
           </p>
           <h2>Access cookie</h2>

@@ -20,6 +20,14 @@ export function Callout({
 }
 
 function MdxLink({ href = "", children, ...props }: ComponentProps<"a">) {
+  if (href.startsWith("/templates/")) {
+    // Template downloads are a route handler, not a page: use a plain link.
+    return (
+      <a href={href} download {...props}>
+        {children}
+      </a>
+    );
+  }
   if (href.startsWith("/")) {
     return (
       <Link href={href} {...props}>

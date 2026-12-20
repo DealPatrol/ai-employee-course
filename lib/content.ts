@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import fs from "node:fs";
 import path from "node:path";
+import { FREE_LESSON_HREF } from "@/lib/site";
 
 export type Lesson = {
   id: string;
@@ -166,6 +167,9 @@ async function loadLessons(): Promise<Lesson[]> {
   const first = lessons.find((lesson) => lesson.preview);
   if (!first || first.moduleOrder !== 1 || first.lessonOrder !== 1) {
     throw new Error("The free preview must be module 1, lesson 1");
+  }
+  if (first.href !== FREE_LESSON_HREF) {
+    throw new Error(`FREE_LESSON_HREF in lib/site.ts must match the preview lesson (${first.href})`);
   }
 
   return lessons.map((lesson) => {

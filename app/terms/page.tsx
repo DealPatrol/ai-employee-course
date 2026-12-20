@@ -14,7 +14,7 @@ export default function TermsPage() {
       <main id="content" className="mx-auto max-w-3xl px-4 py-14 md:px-6">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-deep">Terms</p>
         <h1 className="mt-2 font-display text-5xl leading-tight">Terms</h1>
-        <p className="mt-4 text-sm text-ink-soft">Last updated December 8, 2026.</p>
+        <p className="mt-4 text-sm text-ink-soft">Last updated December 20, 2026.</p>
         <div className="lesson mt-8">
           <h2>The materials</h2>
           <p>
@@ -36,12 +36,12 @@ export default function TermsPage() {
             call recording, texts, and any guarantee you publish. The dental lesson is not clinical guidance. The law
             lesson is not legal advice for a caller.
           </p>
-          <h2>The display price</h2>
+          <h2>Price and checkout</h2>
           <p>
-            The sales page shows {courseConfig.priceLabel} one-time. This site does not charge a card. If
-            NEXT_PUBLIC_CHECKOUT_URL is set, the buy button goes to that address, and that checkout&apos;s terms and
-            refund rules apply. If it is not set, the page collects a waitlist signup only when a waitlist inbox is
-            configured. There is no refund promise on this site beyond what the connected checkout shows at purchase.
+            The playbook is {courseConfig.priceLabel}, paid once. This site does not charge a card itself. The buy
+            button goes to a separate checkout, and that checkout&apos;s terms and refund rules apply. Before checkout
+            opens, the page may offer a waitlist or an email link instead. There is no refund promise on this site
+            beyond what the checkout shows at purchase.
           </p>
           <h2>Your clients and your traffic</h2>
           <p>

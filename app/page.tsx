@@ -1,48 +1,131 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { courseConfig, templateFiles } from "@/content/course.config";
 import { Enroll } from "@/components/enroll";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { getCurriculum, getLessons } from "@/lib/content";
+import { absoluteUrl, checkoutUrl } from "@/lib/site";
 
-const faqs = [
-  {
-    q: "What is the $297 for?",
-    a: "One-time access to the lessons, the prompt, the intake form, the proposal, the outreach scripts, the pricing calculator, and the SOP checklist. It is a display price on this page. The buy button uses a checkout link you connect. This site does not create a Stripe product.",
+export const metadata: Metadata = {
+  title: {
+    absolute: `${courseConfig.title}: set up and sell an AI receptionist to local businesses`,
   },
-  {
-    q: "Can I read any of it before I buy?",
-    a: "Yes. Module 1, lesson 1 is open without an access code. The rest of the reader asks for the code in COURSE_ACCESS_CODE.",
-  },
-  {
-    q: "Do I have to write software?",
-    a: "You follow a setup: a Twilio number, a voice agent, and one webhook that sends the post-call messages. The webhook lesson includes a full example. If you do not want to host it, the delivery module shows how to hand that piece to a contractor without handing them your whole client list.",
-  },
-  {
-    q: "Which tools does the build use?",
-    a: "Twilio for the phone number, voice, and text. A voice agent such as ElevenLabs Conversational AI or Twilio ConversationRelay. A small web app on Vercel for the webhook. Stripe, on your own account, if you bill the client monthly. This course does not provision any of those accounts for you.",
-  },
-  {
-    q: "Will I get clients, or a certain monthly revenue?",
-    a: "No. The lessons teach a service, a price example, and outreach scripts. They do not promise customers, close rates, or income. Anywhere a dollar figure is arithmetic on sample inputs, it is labeled as an example.",
-  },
-  {
-    q: "Is the compliance module legal advice?",
-    a: "No. It walks through A2P 10DLC, recording notice, and TCPA basics so you know what to register and what to ask a lawyer. Laws and carrier rules change. You and your client are responsible for the calls and texts you send.",
-  },
-  {
-    q: "Can I sell this to a dental office or a law firm?",
-    a: "The niche module covers trades, law, and dental, including what the agent must not say. The live receptionist this course is drawn from is not a HIPAA product. A clinic that would put health details in a transcript needs a different review before you sell it.",
-  },
-  {
-    q: "Who wrote it?",
-    a: "Cole Collins, who runs Executive Receptionist (the product is Ava) for home-service trades in North Alabama, through Front Porch Growth. The lessons use that live service as the worked example. They are not a claim that you will match its prices, volume, or results.",
-  },
-];
+  description: courseConfig.description,
+  alternates: { canonical: "/" },
+};
+
+/** Minutes as an ISO 8601 duration, e.g. 135 -> PT2H15M. */
+function isoDuration(minutes: number) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return `PT${h ? `${h}H` : ""}${m || !h ? `${m}M` : ""}`;
+}
+
+function JsonLd({ data }: { data: unknown }) {
+  return (
+    <script
+      type="application/ld+json"
+      // JSON.stringify output with "<" escaped cannot close the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
+
+type Faq = { q: string; a: string };
+
+function buildFaqs(lessonCount: number, moduleCount: number): Faq[] {
+  return [
+    {
+      q: `What do I get for ${courseConfig.priceLabel}?`,
+      a: `One-time access to all ${lessonCount} lessons across ${moduleCount} modules, plus six templates you reuse for every client: the receptionist prompt, the client intake form, the proposal, the outreach scripts, the pricing calculator, and the SOP checklist.`,
+    },
+    {
+      q: "Can I read any of it before I buy?",
+      a: "Yes. Module 1, lesson 1 is free, with no email and no code. The title and summary of every other lesson are listed on this page, so you can see the whole path first.",
+    },
+    {
+      q: "How do I get access after I buy?",
+      a: "Checkout gives you an access code. Enter it on the Lessons page and every lesson and template unlocks in that browser for six months. On a new browser or device, enter the code again.",
+    },
+    {
+      q: "Do I have to write software?",
+      a: "You follow a setup: a Twilio number, a voice agent, and one webhook that sends the post-call messages. The webhook lesson includes a full example. If you do not want to host it, the delivery module shows how to hand that piece to a contractor without handing them your whole client list.",
+    },
+    {
+      q: "Which tools does the build use?",
+      a: "Twilio for the phone number, voice, and text. A voice agent such as ElevenLabs Conversational AI or Twilio ConversationRelay. A small web app on Vercel for the webhook. Stripe, on your own account, if you bill the client monthly. This course does not provision any of those accounts for you.",
+    },
+    {
+      q: "Will I get clients, or a certain monthly revenue?",
+      a: "No. The lessons teach a service, a price example, and outreach scripts. They do not promise customers, close rates, or income. Anywhere a dollar figure is arithmetic on sample inputs, it is labeled as an example.",
+    },
+    {
+      q: "Is the compliance module legal advice?",
+      a: "No. It walks through A2P 10DLC, recording notice, and TCPA basics so you know what to register and what to ask a lawyer. Laws and carrier rules change. You and your client are responsible for the calls and texts you send.",
+    },
+    {
+      q: "Can I sell this to a dental office or a law firm?",
+      a: "The niche module covers trades, law, and dental, including what the agent must not say. The live receptionist this course is drawn from is not a HIPAA product. A clinic that would put health details in a transcript needs a different review before you sell it.",
+    },
+    {
+      q: "Who wrote it?",
+      a: "Cole Collins, who runs Executive Receptionist (the product is Ava) for home-service trades in North Alabama, through Front Porch Growth. The lessons use that live service as the worked example. They are not a claim that you will match its prices, volume, or results.",
+    },
+  ];
+}
 
 export default async function HomePage() {
   const [curriculum, lessons] = await Promise.all([getCurriculum(), getLessons()]);
   const preview = lessons.find((lesson) => lesson.preview);
   const { core, higher } = courseConfig.examplePricing;
+  const faqs = buildFaqs(lessons.length, curriculum.length);
+  const totalMinutes = lessons.reduce((sum, lesson) => sum + lesson.readingMinutes, 0);
+  const provider = {
+    "@type": "Person",
+    name: courseConfig.author.name,
+    url: courseConfig.author.serviceUrl,
+  };
+  const courseLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: courseConfig.title,
+    description: courseConfig.description,
+    url: absoluteUrl("/"),
+    inLanguage: "en-US",
+    provider,
+    author: provider,
+    isAccessibleForFree: false,
+    educationalLevel: "Beginner",
+    teaches: curriculum.map((mod) => mod.title),
+    syllabusSections: curriculum.map((mod) => ({
+      "@type": "Syllabus",
+      name: mod.title,
+      description: mod.summary,
+    })),
+    numberOfLessons: lessons.length,
+    offers: {
+      "@type": "Offer",
+      category: "Paid",
+      price: courseConfig.price,
+      priceCurrency: "USD",
+      url: checkoutUrl() ?? absoluteUrl("/#price"),
+      availability: checkoutUrl() ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+    },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Online",
+      courseWorkload: isoDuration(totalMinutes),
+    },
+  };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
 
   return (
     <>
@@ -50,26 +133,31 @@ export default async function HomePage() {
         <SiteHeader tone="pine" />
         <section className="mx-auto max-w-6xl px-4 pb-16 pt-6 md:px-6 md:pb-24 md:pt-10">
           <p className="plate text-xs font-semibold uppercase text-brass">
-            Field manual · {curriculum.length} modules · {lessons.length} lessons
+            {courseConfig.title} · {curriculum.length} modules · {lessons.length} lessons
           </p>
           <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] tracking-tight md:text-7xl">
-            {courseConfig.title}
+            Build an AI receptionist for local shops. Sell it as a monthly service.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#f4efe6]/85">
-            Set up an AI receptionist for a local business, then sell the setup as a monthly service. The agent answers
-            the shop&apos;s line, says it is an AI receptionist, asks the owner&apos;s questions, and sends a summary
-            when the call ends.
+            A step-by-step playbook for agency owners and freelancers: the phone number, the voice agent, the
+            questions, the post-call texts, the pricing, the proposal, and the outreach scripts. The agent answers the
+            shop&apos;s line, says it is an AI receptionist, asks the owner&apos;s questions, and sends a summary when
+            the call ends.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {preview ? (
               <Link href={preview.href} className="btn btn-primary">
-                Read the free lesson
+                Read lesson 1 free
               </Link>
             ) : null}
             <a href="#price" className="btn btn-ghost">
-              {courseConfig.priceLabel} one-time
+              Get the full playbook · {courseConfig.priceLabel}
             </a>
           </div>
+          <p className="mt-3 text-sm text-[#f4efe6]/70">
+            Lesson 1 is free, no email needed. Full playbook: {lessons.length} lessons and {templateFiles.length}{" "}
+            client templates, one-time {courseConfig.priceLabel}.
+          </p>
           <dl className="mt-14 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-3">
             <div>
               <dt className="text-xs uppercase tracking-[0.16em] text-brass">Answers for the shop</dt>
@@ -203,6 +291,25 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {preview ? (
+          <section className="mx-auto max-w-6xl px-4 pb-16 md:px-6" aria-labelledby="free-lesson-heading">
+            <div className="grid gap-6 rounded-[2rem] bg-card p-6 shadow-[inset_0_0_0_1px_var(--line)] md:grid-cols-[1.4fr_auto] md:items-center md:p-10">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass-deep">Start free</p>
+                <h2 id="free-lesson-heading" className="mt-2 font-display text-3xl leading-tight md:text-4xl">
+                  Read lesson 1 before you decide: {preview.title}.
+                </h2>
+                <p className="mt-3 max-w-2xl text-ink-soft">
+                  {preview.description} About {preview.readingMinutes} minutes. No email, no code.
+                </p>
+              </div>
+              <Link href={preview.href} className="btn btn-primary">
+                Read lesson 1 free
+              </Link>
+            </div>
+          </section>
+        ) : null}
+
         <section id="included" className="border-y border-line bg-pine text-paper">
           <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">What&apos;s included</p>
@@ -219,7 +326,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-[#f4efe6]/75">
-              Download links are inside the reader, next to the lesson that uses each file.
+              Downloads unlock inside the reader with your access code, next to the lesson that uses each file.
             </p>
           </div>
         </section>
@@ -294,25 +401,28 @@ export default async function HomePage() {
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">Price</p>
               <h2 className="mt-2 font-display text-5xl">{courseConfig.priceLabel}</h2>
-              <p className="mt-2 text-lg">One-time. Display price only.</p>
+              <p className="mt-2 text-lg">One-time payment. No subscription.</p>
               <ul className="mt-6 space-y-2 text-sm leading-relaxed text-[#f4efe6]/85">
-                <li>{lessons.length} lessons across {curriculum.length} modules.</li>
-                <li>Module 1, lesson 1 is free.</li>
-                <li>Templates for the prompt, intake, proposal, outreach, pricing, and QA.</li>
-                <li>An access code unlocks the reader in this browser. Progress stays in localStorage.</li>
+                <li>{lessons.length} lessons across {curriculum.length} modules, written as steps, scripts, and checklists.</li>
+                <li>
+                  {templateFiles.length} templates: the receptionist prompt, intake form, proposal, outreach scripts,
+                  pricing calculator, and SOP checklist.
+                </li>
+                <li>Example client pricing from a live service, labeled as examples.</li>
+                <li>Module 1, lesson 1 is free to read first.</li>
+                <li>Your access code unlocks everything in your browser. Progress is saved as you go.</li>
               </ul>
             </div>
             <div className="rounded-3xl bg-paper p-5 text-ink">
-              <h3 className="font-display text-2xl">Get the playbook</h3>
-              <p className="mt-2 mb-4 text-sm text-ink-soft">
-                If a checkout URL is set, the button goes there. Otherwise leave your name and email.
-              </p>
+              <h3 className="mb-4 font-display text-2xl">Get the playbook</h3>
               <Enroll />
             </div>
           </div>
         </section>
       </main>
       <SiteFooter />
+      <JsonLd data={courseLd} />
+      <JsonLd data={faqLd} />
     </>
   );
 }

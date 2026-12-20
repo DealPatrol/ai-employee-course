@@ -24,3 +24,24 @@ export function absoluteUrl(path: string) {
 }
 
 export const siteDescription = courseConfig.description;
+
+/** Public contact address for "request access" emails, or null when unset or malformed. */
+export function contactEmail() {
+  const raw = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  if (!raw || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(raw)) return null;
+  return raw;
+}
+
+/** True when the waitlist form has somewhere to deliver signups. */
+export function waitlistConfigured() {
+  const raw = process.env.WAITLIST_WEBHOOK_URL?.trim();
+  if (!raw) return false;
+  try {
+    return new URL(raw).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/** Path of the free preview lesson (module 1, lesson 1). lib/content.ts enforces that rule. */
+export const FREE_LESSON_HREF = "/learn/business-model/what-you-sell";

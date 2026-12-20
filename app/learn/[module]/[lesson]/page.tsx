@@ -17,9 +17,17 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const item = await getLesson(module, lesson);
   if (!item) return { title: "Lesson" };
   return {
-    title: item.title,
+    title: item.preview ? `${item.title} (free lesson)` : item.title,
     description: item.description,
-    robots: item.preview ? { index: true, follow: true } : { index: false, follow: false },
+    alternates: { canonical: item.href },
+    openGraph: {
+      title: item.title,
+      description: item.description,
+      type: "article",
+      url: item.href,
+    },
+    // Locked lessons show only the title and summary, so keep them out of the index.
+    robots: item.preview ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
 
