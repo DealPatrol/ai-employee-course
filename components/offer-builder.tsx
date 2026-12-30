@@ -72,6 +72,7 @@ export function OfferBuilder({ core, higher }: { core: number; higher: number })
 
       <section className="rounded-lg border border-line bg-card p-5 md:p-7">
         <h2 className="font-display text-3xl">Sales page and first message</h2>
+        <p className="mt-2 text-sm text-ink-soft">Drafts only. Confirm your demo, service scope, and pricing before using this copy. Never claim you contacted a business or tested its calls unless you did.</p>
         <pre className="mt-4 whitespace-pre-wrap rounded bg-paper-2 p-4 text-sm">{copy}</pre>
         <pre className="mt-4 whitespace-pre-wrap rounded bg-paper-2 p-4 text-sm">{dm}</pre>
         <button type="button" onClick={() => navigator.clipboard?.writeText(copy + "\n\n" + dm)} className="btn btn-pine mt-4 min-h-10 px-4 py-2">Copy both</button>

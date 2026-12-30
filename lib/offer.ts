@@ -19,10 +19,10 @@ export interface Rung {
 export function offerLadder(i: OfferInput): Rung[] {
   const n = i.niche || "local service";
   return [
-    { tier: "Free", offer: "Missed-call audit: we call your shop after hours and send what happened", price: "$0", job: "Gets the meeting" },
+    { tier: "Free", offer: "Missed-call audit: with permission, check the call flow and report what happened", price: "$0", job: "Gets the meeting" },
     { tier: "Demo", offer: "A live demo line answering as a " + n + " receptionist for " + (i.town || "your town"), price: "$0", job: "Makes it real in 2 minutes" },
-    { tier: "Core", offer: "AI receptionist that answers, qualifies, and texts the owner a summary", price: "$" + i.core + "/mo" + (i.setup ? " + $" + i.setup + " setup" : ""), job: "Recurring base" },
-    { tier: "Higher", offer: "Core plus booking, follow-up texts, and a monthly call review", price: "$" + i.higher + "/mo", job: "Lifts average account value" },
+    { tier: "Core", offer: "AI receptionist that answers, qualifies, and emails the owner a summary", price: "$" + i.core + "/mo" + (i.setup ? " + $" + i.setup + " setup" : ""), job: "Recurring base" },
+    { tier: "Higher", offer: "Core plus tested booking, consent-based texts after carrier approval, and a monthly call review", price: "$" + i.higher + "/mo", job: "Lifts average account value" },
     { tier: "Done for you", offer: "Website fixes, Google profile, and review requests on top", price: "Quote", job: "Top of the ladder for busy owners" },
   ];
 }
@@ -43,19 +43,19 @@ export function salesCopy(i: OfferInput): string {
   const t = i.town || "your town";
   return [
     "HEADLINE",
-    "Every call your " + n + " shop misses in " + t + " is a job for the shop that picked up.",
+    "A missed call at your " + n + " shop in " + t + " could be a missed job.",
     "",
     "SUBHEAD",
-    "An AI receptionist answers 24/7, asks your questions, and texts you the job details right after the call ends.",
+    "An AI receptionist answers forwarded calls, asks your questions, and emails the job details after the call ends.",
     "",
     "OFFER",
     "$" + i.core + "/month" + (i.setup ? ", $" + i.setup + " setup" : ", no setup fee") + ", month to month. Try the demo line first.",
     "",
     "CALL TO ACTION",
-    "Get a free missed-call audit: we call after hours and send you what your customers hear.",
+    "Request a free missed-call audit: we check your call flow with your permission and report what we find.",
   ].join("\n");
 }
 
 export function outreachDm(i: OfferInput): string {
-  return "Hey, I called a few " + (i.niche || "local") + " shops in " + (i.town || "town") + " after hours this week and most went to voicemail. I set up AI receptionists that answer, qualify, and text the owner. Want me to run a free missed-call check on yours and send you what happened?";
+  return "Hi, do you have a backup for calls your " + (i.niche || "local service") + " team misses in " + (i.town || "your area") + "? An AI receptionist can capture caller and job details and email them to your team. Would you like to see a demo or discuss a free missed-call check?";
 }
